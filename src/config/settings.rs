@@ -55,8 +55,7 @@ impl Settings {
     }
 
     pub fn default() -> Self {
-        let content = std::fs::read_to_string("app.toml").expect("app.toml not found");
-        toml::from_str(&content).expect("failed to parse app.toml")
+        Self::new().expect("default settings is invalid")
     }
     /// 启动时调用一次，把配置写进全局
     pub fn init(path: &str) -> anyhow::Result<()> {
