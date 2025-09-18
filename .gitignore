@@ -1,0 +1,14 @@
+# Cargo 生成的目标目录
+/target/
+
+# Cargo.lock 文件（如果你的项目类型是库，可以保留这个文件）
+Cargo.lock
+
+# Rust 后备文件
+**/*.rs.bk
+
+# IDE 和编辑器相关的文件
+.idea/
+.vscode/
+*.swp
+.DS_Store
