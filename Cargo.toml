@@ -5,5 +5,7 @@ edition = "2021"
 
 [dependencies]
 axum = "0.8"
-hyper = { version="1.7",features=["server"], default-features=true }
+hyper = { version = "1.7", features = ["server"], default-features = true }
 tokio = { version = "1", features = ["full"] }
+utoipa = "3"
+utoipa-swagger-ui = { version = "3.1.5", features = ["axum"] }
