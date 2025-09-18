@@ -5,6 +5,7 @@ mod service;
 
 use anyhow::Result;
 use axum::Router;
+use config::db;
 use config::settings::Settings;
 use context::CONTEXT;
 use routes::app_route;
@@ -18,6 +19,7 @@ async fn main() -> Result<()> {
     // 1. 启动阶段一次性初始化
     // Settings::init("app.toml")?;
     // let cfg = Settings::global();
+    db::init_db().await?;
     let cfg = CONTEXT.config.clone();
 
     if cfg.debug() {
@@ -36,7 +38,11 @@ async fn main() -> Result<()> {
         port = cfg.server.port
     );
 
-    log::info!("Serve: http://{}:{}",CONTEXT.config.server.host,CONTEXT.config.server.port);
+    log::info!(
+        "Serve: http://{}:{}",
+        CONTEXT.config.server.host,
+        CONTEXT.config.server.port
+    );
     let listener = TcpListener::bind(addr).await.unwrap();
     // 启动服务器
     axum::serve(listener, app).await.unwrap();

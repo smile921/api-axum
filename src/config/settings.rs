@@ -24,12 +24,19 @@ pub struct Server {
 pub struct Db {
     pub url: String,
     pub max_conn: usize,
+    pub pool_len: usize,
+    pub pool_timeout: usize,
 }
 
-#[derive(Debug, PartialEq, Clone,Copy, Serialize, Deserialize)]
+#[derive(Debug, PartialEq, Clone, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "UPPERCASE")]
-pub enum LogLevel { Trace, Debug, Info, Warn, Error }
-
+pub enum LogLevel {
+    Trace,
+    Debug,
+    Info,
+    Warn,
+    Error,
+}
 
 #[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 pub struct Log {
@@ -81,14 +88,13 @@ impl Settings {
     }
 }
 
-
 impl From<LogLevel> for log::LevelFilter {
     fn from(lvl: LogLevel) -> Self {
         match lvl {
             LogLevel::Trace => log::LevelFilter::Trace,
             LogLevel::Debug => log::LevelFilter::Debug,
-            LogLevel::Info  => log::LevelFilter::Info,
-            LogLevel::Warn  => log::LevelFilter::Warn,
+            LogLevel::Info => log::LevelFilter::Info,
+            LogLevel::Warn => log::LevelFilter::Warn,
             LogLevel::Error => log::LevelFilter::Error,
         }
     }

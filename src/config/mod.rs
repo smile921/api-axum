@@ -1,2 +1,3 @@
-pub mod settings;
+pub mod db;
 pub mod log;
+pub mod settings;
