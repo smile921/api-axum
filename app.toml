@@ -1,5 +1,5 @@
 [global]
-debug = false
+debug = true
 [server]
 host = "127.0.0.1"
 port = 3000
@@ -7,3 +7,18 @@ port = 3000
 [db]
 url = "sqlite://dev.db"
 max_conn = 32
+[log]
+level = "DEBUG"
+dir = "target/logs/"
+#//rolling by LogFileSize use[1KB,1MB,1GB], rolling by date use
+#['hour','minute','day'],rolling by Duration use ['1hour','10minute','1day']
+rolling = "day"
+#// Log rolling retention options:
+#// Retain all logs: All
+#// Retain logs by time (in seconds): KeepTime(i64)
+#// Retain logs by version: KeepNum(i64)
+keep_type = "KeepNum(120)"
+#//Log channel length: null for unbounded queue, non-null for bounded queue (better performance)
+chan_len = 100000
+#add: log_pack_compress: "zip" or ""
+pack_compress = "zip"
