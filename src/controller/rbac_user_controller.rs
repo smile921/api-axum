@@ -3,17 +3,35 @@ use axum::response::IntoResponse;
 use axum::Json;
 
 use crate::context::CONTEXT;
+use crate::domain::vo::user::UserVO;
 use crate::domain::dto::user::UserEditDTO;
 use crate::domain::dto::user::{UserAddDTO, UserPageDTO};
 use crate::domain::vo::RespVO;
+use rbatis::page::{Page, PageRequest};
 use crate::error_info;
 
+/// 新增user：返回 "插入记录行数"
+#[utoipa::path(
+    post,
+    path = "/admin/user",
+    request_body = UserAddDTO, // JSON 请求体
+    responses( (status = OK , body = RespVO<u64>) ) // 插入行数
+)]
 pub async fn add(arg: Json<UserAddDTO>) -> impl IntoResponse {
     let vo = CONTEXT.user_service.add(&arg.0).await;
     RespVO::from_result(vo)
 }
 
-pub async fn page(arg: Json<UserPageDTO>) -> impl IntoResponse {
-    let vo = CONTEXT.user_service.page(&arg.0).await;
+/// 用户信息分页查询：返回 "user表用户列表"
+#[utoipa::path(
+    get,
+    path = "/admin/user",
+    params(UserPageDTO),
+    responses(
+        (status = OK, description = "成功", body = RespVO<UserVO>,)
+    )
+)]
+pub async fn page(Query<arg>: Query<UserPageDTO>) -> impl IntoResponse {
+    let vo: Result<Page<UserVO>> = CONTEXT.user_service.page(&arg.0).await;
     RespVO::from_result(vo)
 }

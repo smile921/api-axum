@@ -55,7 +55,7 @@ impl Settings {
     /// 从 app.toml 加载
     pub fn new() -> anyhow::Result<Self> {
         let content = std::fs::read_to_string("app.toml")?;
-        let settings =toml::from_str(&content)?;
+        let settings = toml::from_str(&content)?;
         let settings = Self::init_infos(settings); // 传所有权
         Ok(settings)
     }
@@ -115,9 +115,6 @@ impl Settings {
             false
         }
     }
-
-
-
 }
 
 impl From<LogLevel> for log::LevelFilter {

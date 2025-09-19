@@ -2,12 +2,12 @@ use crate::context::CONTEXT;
 use crate::domain::dto::user::{UserAddDTO, UserPageDTO};
 use crate::domain::table::user::User;
 use crate::domain::vo::user::UserVO;
+use crate::error::{Error, Result};
 use crate::{error_info, pool};
 use rbatis::page::{Page, PageRequest};
 use rbatis::rbdc::DateTime;
 use rbs::value;
 use std::time::Duration;
-use crate::error::{Error,Result};
 
 const CACHE_KEY_RETRY: &'static str = "login:login_retry";
 
@@ -29,7 +29,9 @@ impl UserService {
 
     pub async fn add(&self, arg: &UserAddDTO) -> Result<u64> {
         let user = User::from(arg.clone());
-        let msg:String = error_info!("user_and_name_cannot_empty").unwrap().to_string();
+        let msg: String = error_info!("user_and_name_cannot_empty")
+            .unwrap()
+            .to_string();
         if arg.name.is_none() || arg.name.as_deref().unwrap_or_default().is_empty() {
             return Err(Error::from(msg));
         }
@@ -44,7 +46,7 @@ impl UserService {
             return Err(Error::from(msg));
         }
         log::info!("insert user {}", user.name.as_deref().unwrap_or_default());
-        let row = User::insert(pool!(),&user).await?.rows_affected;
+        let row = User::insert(pool!(), &user).await?.rows_affected;
         Ok(row)
     }
 

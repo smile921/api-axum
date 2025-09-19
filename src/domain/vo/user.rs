@@ -4,7 +4,7 @@ use crate::context::CONTEXT;
 use crate::domain::table::user::User;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, utoipa::ToSchema)]
 pub struct UserVO {
     pub id: Option<String>,
     pub password: Option<String>,

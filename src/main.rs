@@ -2,8 +2,8 @@
 mod config;
 mod context;
 mod controller;
-pub mod error;
 pub mod domain;
+pub mod error;
 mod routes;
 mod service;
 pub mod util;

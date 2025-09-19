@@ -1,5 +1,7 @@
-mod hello;
-pub use hello::*;
+mod timestamp;
+pub use timestamp::__path_timestamp;
+pub use timestamp::create_routes;
+pub use timestamp::timestamp;
 
 use axum::Router;
 

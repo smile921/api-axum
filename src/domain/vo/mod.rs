@@ -9,7 +9,7 @@ pub const CODE_SUCCESS: &str = "0";
 pub const CODE_FAIL: &str = "-1";
 
 /// The http interface returns the model structure, providing basic json data structures such as code, msg, and data
-#[derive(Debug, Serialize, Deserialize, Clone)]
+#[derive(Debug, Serialize, Deserialize, Clone, utoipa::ToSchema)]
 pub struct RespVO<T> {
     pub code: Option<String>,
     pub msg: Option<String>,

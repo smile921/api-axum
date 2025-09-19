@@ -1,12 +1,11 @@
+use crate::domain::vo::RespVO;
 use axum::response::{IntoResponse, Response};
-use axum::Router;
 use axum::routing::{get, post};
+use axum::Router;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
-use crate::domain::vo::RespVO;
 
 pub mod rbac_user_controller;
-
 
 impl<T: Serialize + DeserializeOwned> IntoResponse for RespVO<T> {
     fn into_response(self) -> Response {

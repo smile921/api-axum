@@ -5,8 +5,9 @@ use rbatis::object_id::ObjectId;
 use rbatis::rbdc::DateTime;
 use rbatis::PageRequest;
 use serde::{Deserialize, Serialize};
+use utoipa::IntoParams;
 
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, utoipa::ToSchema)]
 pub struct UserAddDTO {
     pub account: Option<String>,
     pub password: Option<String>,
@@ -26,7 +27,7 @@ impl From<UserAddDTO> for User {
     }
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, utoipa::ToSchema)]
 pub struct UserEditDTO {
     pub id: Option<String>,
     pub account: Option<String>,
@@ -47,7 +48,7 @@ impl From<UserEditDTO> for User {
     }
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug,IntoParams)]
 pub struct UserPageDTO {
     pub page_no: Option<u64>,
     pub page_size: Option<u64>,
