@@ -16,18 +16,29 @@ pub async fn init_db() -> anyhow::Result<()> {
     use rbdc_sqlite::SqliteConnectOptions;
     use rbdc_sqlite::SqliteDriver; // 驱动
 
-    let mut opt = SqliteConnectOptions::default()
+    let opt = SqliteConnectOptions::default()
         .pragma("url", &CONTEXT.config.db.url)
         .pragma("foreign_keys", "OFF")
         .pragma("key", "password");
     //# -- SQLite 加密密码
     // rb.init_option::<SqliteDriver, _, _>(SqliteDriver {}, opt,pool)
     //     .map_err(|e| anyhow::anyhow!(e))?;
-    rb.init(SqliteDriver {}, &CONTEXT.config.db.url)
+    let driver = prepare_driver(CONTEXT.config.db.url.clone());
+    rb.init(driver, &CONTEXT.config.db.url)
         .map_err(|e| anyhow::anyhow!(e))?;
     RB.set(rb).map_err(|_| anyhow::anyhow!("db already init"))?;
     log::info!(" db {} inited ...", CONTEXT.config.db.url);
     Ok(())
+}
+
+pub fn prepare_driver(db_url: String) -> Box<dyn rbdc::db::Driver> {
+    let driver: Box<dyn rbdc::db::Driver> = match db_url.split("://").next() {
+        Some("mysql") => Box::new(rbdc_mysql::driver::MysqlDriver {}),
+        Some("postgres") => Box::new(rbdc_pg::driver::PgDriver {}),
+        Some("sqlite") => Box::new(rbdc_sqlite::driver::SqliteDriver {}),
+        _ => panic!("Unsupported database scheme"),
+    };
+    driver
 }
 
 /// 全局访问

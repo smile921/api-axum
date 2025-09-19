@@ -1,5 +1,6 @@
 use serde::Deserialize;
 use serde::Serialize;
+use std::collections::HashMap;
 use std::net::SocketAddr;
 use std::sync::OnceLock;
 static CONFIG: OnceLock<Settings> = OnceLock::new();
@@ -10,6 +11,9 @@ pub struct Settings {
     pub db: Db,
     pub global: Global,
     pub log: Log,
+    pub datetime_format: String,
+    pub error_infos: Option<HashMap<String, String>>,
+    pub errors: HashMap<String, String>,
 }
 #[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 pub struct Global {
@@ -51,7 +55,9 @@ impl Settings {
     /// 从 app.toml 加载
     pub fn new() -> anyhow::Result<Self> {
         let content = std::fs::read_to_string("app.toml")?;
-        Ok(toml::from_str(&content)?)
+        let settings =toml::from_str(&content)?;
+        let settings = Self::init_infos(settings); // 传所有权
+        Ok(settings)
     }
 
     pub fn default() -> Self {
@@ -72,6 +78,30 @@ impl Settings {
     //     CONFIG.get().expect("config not initialized")
     // }
 
+    pub fn get_error_info(&self, code: &str) -> String {
+        match self.errors.get(code) {
+            None => match self.errors.get("-1") {
+                None => "unknown error".to_string(),
+                Some(v) => v.to_string(),
+            },
+            Some(v) => v.as_str().to_string(),
+        }
+    }
+
+    pub fn init_infos(mut self) -> Self {
+        self.error_infos = Some(HashMap::new());
+        for (k, error) in &self.errors {
+            let mut error = error.to_string();
+            if error.contains(",") {
+                error = error[0..error.find(",").unwrap()].to_string();
+            }
+            self.error_infos
+                .as_mut()
+                .unwrap()
+                .insert(error, k.to_string());
+        }
+        self
+    }
     /// 生成 SocketAddr 方便 axum 使用
     pub fn socket_addr(&self) -> SocketAddr {
         format!("{}:{}", self.server.host, self.server.port)
@@ -85,6 +115,9 @@ impl Settings {
             false
         }
     }
+
+
+
 }
 
 impl From<LogLevel> for log::LevelFilter {

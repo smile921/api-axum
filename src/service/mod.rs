@@ -1,4 +1,6 @@
 mod swagger;
+pub mod user_service;
+
 pub use swagger::swagger_service;
 // pub use swagger::ApiDoc;
 use axum::Router;

@@ -1,7 +1,12 @@
+#![allow(unused_variables)]
 mod config;
 mod context;
+mod controller;
+pub mod error;
+pub mod domain;
 mod routes;
 mod service;
+pub mod util;
 
 use anyhow::Result;
 use axum::Router;
@@ -19,7 +24,8 @@ async fn main() -> Result<()> {
     // 1. 启动阶段一次性初始化
     // Settings::init("app.toml")?;
     // let cfg = Settings::global();
-    db::init_db().await?;
+    // db::init_db().await?;
+    CONTEXT.init_database().await;
     let cfg = CONTEXT.config.clone();
 
     if cfg.debug() {
@@ -27,7 +33,9 @@ async fn main() -> Result<()> {
     }
 
     // 构建应用：合并 Swagger UI 服务和 API 路由
-    let app: Router = app_route().merge(app_service());
+    let app: Router = app_route()
+        .merge(app_service())
+        .merge(controller::create_routes());
 
     // 定义绑定的地址
     let addr: SocketAddr = cfg.socket_addr();
