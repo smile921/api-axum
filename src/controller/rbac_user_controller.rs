@@ -1,4 +1,4 @@
-use axum::extract::Request;
+use axum::extract::{Query, Request};
 use axum::response::IntoResponse;
 use axum::Json;
 
@@ -8,6 +8,7 @@ use crate::domain::dto::user::UserEditDTO;
 use crate::domain::dto::user::{UserAddDTO, UserPageDTO};
 use crate::domain::vo::RespVO;
 use rbatis::page::{Page, PageRequest};
+use crate::error::Error;
 use crate::error_info;
 
 /// 新增user：返回 "插入记录行数"
@@ -31,7 +32,7 @@ pub async fn add(arg: Json<UserAddDTO>) -> impl IntoResponse {
         (status = OK, description = "成功", body = RespVO<UserVO>,)
     )
 )]
-pub async fn page(Query<arg>: Query<UserPageDTO>) -> impl IntoResponse {
-    let vo: Result<Page<UserVO>> = CONTEXT.user_service.page(&arg.0).await;
+pub async fn page(Query(req): Query<UserPageDTO>) -> impl IntoResponse {
+    let vo: Result<Page<UserVO>,Error> = CONTEXT.user_service.page(&req).await;
     RespVO::from_result(vo)
 }

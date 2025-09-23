@@ -53,7 +53,15 @@ async fn main() -> Result<()> {
     );
     let listener = TcpListener::bind(addr).await.unwrap();
     // 启动服务器
-    axum::serve(listener, app).await.unwrap();
-    CONTEXT.init_database().await;
+    axum::serve(listener, app).with_graceful_shutdown(shutdown_signal())
+        .await.unwrap(); 
+    CONTEXT.close_db().await;
     Ok(())
+}
+
+async fn shutdown_signal() {
+    tokio::signal::ctrl_c()
+        .await
+        .expect("Failed to install CTRL+C signal handler");
+    log::info!("Stopping server ... ");
 }
