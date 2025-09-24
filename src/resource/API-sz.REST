@@ -1,0 +1,42 @@
+### sz  查询两融余额接口
+# curl 'https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2025-09-02&random=0.04310313211621586'
+#  -H 'Accept: application/json, text/javascript, */*; q=0.01'
+#  -H 'Accept-Language: en-US,en;q=0.9,zh-CN;q=0.8,zh;q=0.7'
+#  -H 'Cache-Control: no-cache'
+#  -H 'Connection: keep-alive'
+#  -H 'Content-Type: application/json'
+#  -H 'Pragma: no-cache'
+#  -H 'Referer: https://www.szse.cn/disclosure/margin/margin/index.html'
+#  -H 'Sec-Fetch-Dest: empty'
+#  -H 'Sec-Fetch-Mode: cors'
+#  -H 'Sec-Fetch-Site: same-origin'
+#  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36'
+#  -H 'X-Request-Type: ajax'
+#  -H 'X-Requested-With: XMLHttpRequest'
+#  -H 'sec-ch-ua: "Chromium";v="140", "Not=A?Brand";v="24", "Google Chrome";v="140"'
+#  -H 'sec-ch-ua-mobile: ?0'
+#  -H 'sec-ch-ua-platform: "macOS"'
+GET https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2025-09-02&
+    random=0.04310313211621586
+Accept: application/json, text/javascript, */*; q=0.01
+Accept-Language: en-US,en;q=0.9,zh-CN;q=0.8,zh;q=0.7
+Cache-Control: no-cache
+Connection: keep-alive
+Pragma: no-cache
+Referer: https://www.szse.cn/disclosure/margin/margin/index.html
+Sec-Fetch-Dest: empty
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-origin
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+X-Request-Type: ajax
+X-Requested-With: XMLHttpRequest
+sec-ch-ua: "Chromium";v="140", "Not=A?Brand";v="24", "Google Chrome";v="140"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "macOS"
+Content-Type: application/json
+
+###
+GET https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1837_xxpl&txtDate=2025-09-24&
+    random=0.04310313211621586
+###
+GET https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=1837_xxpl&txtDate=2025-09-22&random=0.41612089395147656&TABKEY=tab1

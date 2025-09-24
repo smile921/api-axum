@@ -1,0 +1,430 @@
+[
+  {
+    "metadata": {
+      "catalogid": "1837_xxpl",
+      "name": "融资融券交易总量",
+      "excel": "xlsx",
+      "pagetype": "vertical",
+      "subname": "2025-09-02",
+      "tabkey": "tab1",
+      "pagesize": -1,
+      "pageno": 0,
+      "pagecount": 0,
+      "recordcount": 0,
+      "showrecordcount": false,
+      "header": "",
+      "footer": "<table>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>说明：1. 本报表基于证券公司报送的融资融券余额数据汇总生成，其中：</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>本日融资余额(元)=前日融资余额＋本日融资买入-本日融资偿还额</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>本日融券余量(股)=前日融券余量＋本日融券卖出量-本日融券买入量-本日现券偿还量</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>本日融券余额(元)=本日融券余量×本日收盘价</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>本日融资融券余额(元)=本日融资余额＋本日融券余额；</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>2. 2014年9月22日起，“融资融券交易总量”数据包含调出标的证券名单的证券的融资融券余额。</font></td></tr>\n\t\t\t\t\t</table>",
+      "reporttype": null,
+      "tabcss": null,
+      "conditions": [
+        {
+          "label": "查询日期",
+          "name": "txtDate",
+          "hidden": "0",
+          "defaultValue": "2025-09-02",
+          "labelstyle": "1",
+          "required": "true",
+          "inputType": "date",
+          "typeAhead": "",
+          "options": null,
+          "property": null,
+          "maxlength": null,
+          "otherProperties": null,
+          "clientvalidate": ""
+        },
+        {
+          "label": "证券代码",
+          "name": "txtZqdm",
+          "hidden": "0",
+          "defaultValue": "",
+          "labelstyle": "1",
+          "required": "false",
+          "inputType": "text",
+          "typeAhead": "/shortname/gethangqing?dataType=XA%7c%7cDM%7c%7cZA%7c%7cEB%7c%7cCY%7c%7cJJ&input=",
+          "options": null,
+          "property": null,
+          "maxlength": null,
+          "otherProperties": null,
+          "clientvalidate": ""
+        }
+      ],
+      "colStyle": {
+        "jrrzmr": {
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrzye": {
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrjmc": {
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrjyl": {
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrjye": {
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrzrjye": {
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        }
+      },
+      "cols": {
+        "jrrzmr": "融资买入额<br>(亿元)",
+        "jrrzye": "融资余额<br>(亿元)",
+        "jrrjmc": "融券卖出量<br>(亿股/亿份)",
+        "jrrjyl": "融券余量<br>(亿股/亿份)",
+        "jrrjye": "融券余额<br>(亿元)",
+        "jrrzrjye": "融资融券余额<br>(亿元)"
+      },
+      "colspan": 0,
+      "notes": null,
+      "topHeader": "",
+      "hidden": "0",
+      "tablestyle": "",
+      "refreshCondition": false
+    },
+    "data": [
+      {
+        "jrrzmr": "1,645.77",
+        "jrrzye": "11,069.32",
+        "jrrjmc": "0.22",
+        "jrrjyl": "6.96",
+        "jrrjye": "49.28",
+        "jrrzrjye": "11,118.60"
+      }
+    ],
+    "error": null
+  },
+  {
+    "metadata": {
+      "catalogid": "1837_xxpl",
+      "name": "融资融券交易明细",
+      "excel": "xlsx",
+      "pagetype": "vertical",
+      "subname": "2025-09-02",
+      "tabkey": "tab2",
+      "pagesize": 20,
+      "pageno": 1,
+      "pagecount": 99,
+      "recordcount": 1980,
+      "showrecordcount": false,
+      "header": "",
+      "footer": "<table>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>说明：1. 本报表基于证券公司报送的融资融券余额数据汇总生成，其中：</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>本日融资余额(元)=前日融资余额＋本日融资买入-本日融资偿还额</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>本日融券余量(股)=前日融券余量＋本日融券卖出量-本日融券买入量-本日现券偿还量</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>本日融券余额(元)=本日融券余量×本日收盘价</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>本日融资融券余额(元)=本日融资余额＋本日融券余额；</font></td></tr>\n\t\t\t\t\t\t<tr><td class=\"link1\"><font color='red'>2. 2014年9月22日起，“融资融券交易总量”数据包含调出标的证券名单的证券的融资融券余额。</font></td></tr>\n\t\t\t\t\t</table>",
+      "reporttype": null,
+      "tabcss": null,
+      "conditions": [
+        {
+          "label": "",
+          "name": "txtDate",
+          "hidden": "1",
+          "defaultValue": "2025-09-02",
+          "labelstyle": "1",
+          "required": "false",
+          "inputType": "text",
+          "typeAhead": "",
+          "options": null,
+          "property": null,
+          "maxlength": null,
+          "otherProperties": null,
+          "clientvalidate": ""
+        },
+        {
+          "label": "",
+          "name": "txtZqdm",
+          "hidden": "1",
+          "defaultValue": "",
+          "labelstyle": "1",
+          "required": "false",
+          "inputType": "text",
+          "typeAhead": "/shortname/gethangqing?dataType=XA%7c%7cDM%7c%7cZA%7c%7cEB%7c%7cCY%7c%7cJJ&input=",
+          "options": null,
+          "property": null,
+          "maxlength": null,
+          "otherProperties": null,
+          "clientvalidate": ""
+        }
+      ],
+      "colStyle": {
+        "zqdm": {
+          "width": "10",
+          "align": "center",
+          "group": "false",
+          "hidden": "0"
+        },
+        "zqjc": {
+          "width": "10",
+          "align": "center",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrzmr": {
+          "width": "13",
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrzye": {
+          "width": "13",
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrjmc": {
+          "width": "13",
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrjyl": {
+          "width": "13",
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrjye": {
+          "width": "13",
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        },
+        "jrrzrjye": {
+          "width": "15",
+          "align": "right",
+          "group": "false",
+          "hidden": "0"
+        }
+      },
+      "cols": {
+        "zqdm": "证券代码",
+        "zqjc": "证券简称",
+        "jrrzmr": "融资买入额<br>(亿元)",
+        "jrrzye": "融资余额<br>(亿元)",
+        "jrrjmc": "融券卖出量<br>(万股/万份)",
+        "jrrjyl": "融券余量<br>(万股/万份)",
+        "jrrjye": "融券余额<br>(万元)",
+        "jrrzrjye": "融资融券余额<br>(亿元)"
+      },
+      "colspan": 0,
+      "notes": null,
+      "topHeader": "",
+      "hidden": "0",
+      "tablestyle": "",
+      "refreshCondition": false
+    },
+    "data": [
+      {
+        "zqdm": "000001",
+        "zqjc": "平安银行",
+        "jrrzmr": "3.02",
+        "jrrzye": "56.69",
+        "jrrjmc": "7.71",
+        "jrrjyl": "57.14",
+        "jrrjye": "684.53",
+        "jrrzrjye": "56.76"
+      },
+      {
+        "zqdm": "000002",
+        "zqjc": "万&nbsp;&nbsp;科Ａ",
+        "jrrzmr": "1.79",
+        "jrrzye": "35.54",
+        "jrrjmc": "10.10",
+        "jrrjyl": "305.67",
+        "jrrjye": "2,054.10",
+        "jrrzrjye": "35.74"
+      },
+      {
+        "zqdm": "000006",
+        "zqjc": "深振业Ａ",
+        "jrrzmr": "0.51",
+        "jrrzye": "6.16",
+        "jrrjmc": "0.27",
+        "jrrjyl": "3.74",
+        "jrrjye": "27.11",
+        "jrrzrjye": "6.17"
+      },
+      {
+        "zqdm": "000008",
+        "zqjc": "神州高铁",
+        "jrrzmr": "0.23",
+        "jrrzye": "3.12",
+        "jrrjmc": "0.37",
+        "jrrjyl": "6.55",
+        "jrrjye": "18.79",
+        "jrrzrjye": "3.12"
+      },
+      {
+        "zqdm": "000009",
+        "zqjc": "中国宝安",
+        "jrrzmr": "1.02",
+        "jrrzye": "26.72",
+        "jrrjmc": "18.20",
+        "jrrjyl": "142.21",
+        "jrrjye": "1,402.24",
+        "jrrzrjye": "26.86"
+      },
+      {
+        "zqdm": "000012",
+        "zqjc": "南&nbsp;&nbsp;玻Ａ",
+        "jrrzmr": "0.08",
+        "jrrzye": "9.92",
+        "jrrjmc": "0.83",
+        "jrrjyl": "35.19",
+        "jrrjye": "166.44",
+        "jrrzrjye": "9.94"
+      },
+      {
+        "zqdm": "000016",
+        "zqjc": "深康佳Ａ",
+        "jrrzmr": "0.24",
+        "jrrzye": "5.33",
+        "jrrjmc": "0.09",
+        "jrrjyl": "21.30",
+        "jrrjye": "118.64",
+        "jrrzrjye": "5.35"
+      },
+      {
+        "zqdm": "000021",
+        "zqjc": "深科技",
+        "jrrzmr": "2.12",
+        "jrrzye": "16.14",
+        "jrrjmc": "0.12",
+        "jrrjyl": "45.55",
+        "jrrjye": "950.62",
+        "jrrzrjye": "16.23"
+      },
+      {
+        "zqdm": "000025",
+        "zqjc": "特&nbsp;&nbsp;力Ａ",
+        "jrrzmr": "0.33",
+        "jrrzye": "2.63",
+        "jrrjmc": "0.02",
+        "jrrjyl": "9.50",
+        "jrrjye": "171.12",
+        "jrrzrjye": "2.65"
+      },
+      {
+        "zqdm": "000027",
+        "zqjc": "深圳能源",
+        "jrrzmr": "0.28",
+        "jrrzye": "5.61",
+        "jrrjmc": "1.34",
+        "jrrjyl": "66.65",
+        "jrrjye": "435.24",
+        "jrrzrjye": "5.65"
+      },
+      {
+        "zqdm": "000028",
+        "zqjc": "国药一致",
+        "jrrzmr": "0.13",
+        "jrrzye": "2.41",
+        "jrrjmc": "0.00",
+        "jrrjyl": "6.91",
+        "jrrjye": "178.09",
+        "jrrzrjye": "2.42"
+      },
+      {
+        "zqdm": "000029",
+        "zqjc": "深深房Ａ",
+        "jrrzmr": "0.15",
+        "jrrzye": "3.55",
+        "jrrjmc": "1.39",
+        "jrrjyl": "6.32",
+        "jrrjye": "177.59",
+        "jrrzrjye": "3.56"
+      },
+      {
+        "zqdm": "000030",
+        "zqjc": "富奥股份",
+        "jrrzmr": "0.04",
+        "jrrzye": "1.87",
+        "jrrjmc": "0.79",
+        "jrrjyl": "7.86",
+        "jrrjye": "45.03",
+        "jrrzrjye": "1.88"
+      },
+      {
+        "zqdm": "000031",
+        "zqjc": "大悦城",
+        "jrrzmr": "0.03",
+        "jrrzye": "2.09",
+        "jrrjmc": "2.77",
+        "jrrjyl": "28.68",
+        "jrrjye": "91.77",
+        "jrrzrjye": "2.10"
+      },
+      {
+        "zqdm": "000032",
+        "zqjc": "深桑达Ａ",
+        "jrrzmr": "1.96",
+        "jrrzye": "9.45",
+        "jrrjmc": "0.69",
+        "jrrjyl": "26.25",
+        "jrrjye": "609.07",
+        "jrrzrjye": "9.51"
+      },
+      {
+        "zqdm": "000034",
+        "zqjc": "神州数码",
+        "jrrzmr": "3.27",
+        "jrrzye": "22.52",
+        "jrrjmc": "2.92",
+        "jrrjyl": "30.46",
+        "jrrjye": "1,333.53",
+        "jrrzrjye": "22.65"
+      },
+      {
+        "zqdm": "000035",
+        "zqjc": "中国天楹",
+        "jrrzmr": "0.16",
+        "jrrzye": "3.98",
+        "jrrjmc": "1.58",
+        "jrrjyl": "44.23",
+        "jrrjye": "200.80",
+        "jrrzrjye": "4.00"
+      },
+      {
+        "zqdm": "000036",
+        "zqjc": "华联控股",
+        "jrrzmr": "0.22",
+        "jrrzye": "4.18",
+        "jrrjmc": "0.00",
+        "jrrjyl": "3.91",
+        "jrrjye": "16.93",
+        "jrrzrjye": "4.18"
+      },
+      {
+        "zqdm": "000039",
+        "zqjc": "中集集团",
+        "jrrzmr": "0.42",
+        "jrrzye": "8.04",
+        "jrrjmc": "17.78",
+        "jrrjyl": "60.81",
+        "jrrjye": "482.22",
+        "jrrzrjye": "8.09"
+      },
+      {
+        "zqdm": "000042",
+        "zqjc": "中洲控股",
+        "jrrzmr": "0.20",
+        "jrrzye": "1.08",
+        "jrrjmc": "0.00",
+        "jrrjyl": "0.00",
+        "jrrjye": "0.00",
+        "jrrzrjye": "1.08"
+      }
+    ],
+    "error": null
+  }
+]

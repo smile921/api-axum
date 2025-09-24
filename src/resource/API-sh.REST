@@ -1,0 +1,47 @@
+curl 'https://query.sse.com.cn/commonSoaQuery.do?jsonCallBack=jsonpCallback418971&isPagination=true&pageHelp.pageSize=25&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&stockCode=&beginDate=20240801&endDate=20250924&sqlId=RZRQ_HZ_INFO&_=1758691363847' \
+  -H 'Accept: */*' \
+  -H 'Accept-Language: en-US,en;q=0.9,zh-CN;q=0.8,zh;q=0.7' \
+  -H 'Cache-Control: no-cache' \
+  -H 'Connection: keep-alive' \
+  -b 'gdp_user_id=gioenc-54022d33%2Cgc26%2C567e%2Ca17b%2Cag0bge63d8d9; VISITED_MENU=%5B%2210025%22%5D; ba17301551dcbaf9_gdp_session_id=dd77eb48-8573-43bb-9da8-3003709cdf17; ba17301551dcbaf9_gdp_session_id_sent=dd77eb48-8573-43bb-9da8-3003709cdf17; ba17301551dcbaf9_gdp_sequence_ids={%22globalKey%22:104%2C%22VISIT%22:3%2C%22PAGE%22:19%2C%22VIEW_CLICK%22:84}' \
+  -H 'Pragma: no-cache' \
+  -H 'Referer: https://www.sse.com.cn/' \
+  -H 'Sec-Fetch-Dest: script' \
+  -H 'Sec-Fetch-Mode: no-cors' \
+  -H 'Sec-Fetch-Site: same-site' \
+  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \
+  -H 'sec-ch-ua: "Chromium";v="140", "Not=A?Brand";v="24", "Google Chrome";v="140"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "macOS"'
+### 查询两融余额接口 上交所  2025-09-24 13:35
+POST https://query.sse.com.cn/commonSoaQuery.do?jsonCallBack=jsonpCallback&isPagination=true&pageHelp.pageSize=250&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&stockCode=&beginDate=20240801&endDate=20250924&sqlId=RZRQ_HZ_INFO&_=1758691363847
+Referer: https://www.sse.com.cn/
+Sec-Fetch-Dest: script
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Site: same-site
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+sec-ch-ua: "Chromium";v="140", "Not=A?Brand";v="24", "Google Chrome";v="140"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "macOS"
+
+###
+##您提供的数字 1758691363847 看起来像是一个时间戳（Unix 时间戳，毫秒级）。
+#。
+##‌解析时间戳‌
+##该时间戳对应的日期和时间是：
+##
+##‌UTC 时间‌：2025-09-24 13:42:43
+##‌北京时间（UTC+8）‌：2025-09-24 21:42:43
+##‌可能的用途‌
+##‌API 请求参数‌：某些 API 可能使用时间戳作为请求参数（如 stm 参数）。
+##‌日志记录‌：服务器或应用可能记录请求时间。
+##‌数据缓存控制‌：用于 Cache-Control 或 Expires 头。
+
+##融资融券交易汇总
+#信用交易日期	融资余额(元)	融资买入额(元)	融券余量	融券余量金额(元)	融券卖出量	融资融券余额(元)	操作
+### 查询两融余额接口 上交所  2025-09-24 13:35
+GET https://query.sse.com.cn/commonSoaQuery.do?jsonCallBack=jsonpCallback&isPagination=true&pageHelp.pageSize=5&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&stockCode=&beginDate=20250801&endDate=20250924&sqlId=RZRQ_HZ_INFO
+Referer: https://www.sse.com.cn/
+
+### 每天融资融券明细
+GET https://www.sse.com.cn/market/dealingdata/overview/margin/a/rzrqjygk20250923.xls
