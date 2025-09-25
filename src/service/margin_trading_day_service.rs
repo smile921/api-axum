@@ -3,11 +3,11 @@ use crate::domain::dto::margin_trading_day::MarginTradingDayAddDTO;
 use crate::domain::table::margin_trading_day::MarginTradingDay;
 use crate::error::{Error, Result};
 use crate::{error_info, pool};
+use futures::future;
 use rbatis::page::{Page, PageRequest};
 use rbatis::rbdc::DateTime;
 use rbs::value;
 use std::time::Duration;
-
 const CACHE_KEY_RETRY: &'static str = "login:login_retry";
 
 ///Background User Service
@@ -55,8 +55,11 @@ impl MarginTradingDayService {
         Ok(row)
     }
 
-
     pub async fn addVec(&self, arg: Vec<&MarginTradingDayAddDTO>) -> Result<Vec<u64>> {
-        arg.into_iter().map(|arg| self.add(arg)).collect()
+        // arg.into_iter().map(|arg| self.add(arg)).collect()
+        // 并发执行，失败即短路
+        let results: Vec<u64> =
+            future::try_join_all(arg.into_iter().map(|dto| self.add(dto))).await?;
+        Ok(results)
     }
 }

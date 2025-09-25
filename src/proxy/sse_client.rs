@@ -1,9 +1,9 @@
 use anyhow::Result;
 use axum::http::header::REFERER;
 use axum::http::{HeaderMap, HeaderValue};
+use reqwest::header;
 use serde::Serialize;
 use std::time::{SystemTime, UNIX_EPOCH};
-use reqwest::header;
 
 pub struct SseClient {
     host: String,
@@ -78,8 +78,10 @@ impl<'a> SseRzrqQuery<'a> {
     }
 
     pub async fn download_rzrq_xls(date: &str, sseClient: &SseClient) -> Result<Vec<u8>> {
-        let BASE_URL = format!("{}://{}/market/dealingdata/overview/margin/a/rzrqjygk",
-                               sseClient.schema, sseClient.main_host);
+        let BASE_URL = format!(
+            "{}://{}/market/dealingdata/overview/margin/a/rzrqjygk",
+            sseClient.schema, sseClient.main_host
+        );
         let url = format!("{BASE_URL}{date}.xls");
         let client = reqwest::Client::builder()
             .redirect(reqwest::redirect::Policy::limited(10))
@@ -121,7 +123,7 @@ impl SseClient {
         Ok(json)
     }
     ///  每天融资融券明细
-    pub async fn download_rzrqjygk(&self,date: &str) -> Result<Vec<u8>> {
+    pub async fn download_rzrqjygk(&self, date: &str) -> Result<Vec<u8>> {
         let bytes = crate::proxy::sse_client::SseRzrqQuery::download_rzrq_xls(date, self).await;
         bytes
     }
@@ -156,8 +158,6 @@ fn test_get_sys_timestamp() {
     log::info!("current timestamp: {}", ts);
     println!("current timestamp : {}", ts);
 }
-
-
 
 #[tokio::test]
 async fn test_download_rzrqjygk() {

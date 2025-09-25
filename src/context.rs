@@ -5,11 +5,11 @@ use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 // use std::time::Duration;
 use crate::config::settings::Settings;
-use crate::service::user_service::UserService;
-use rbatis::RBatis;
 use crate::domain::pojo::sh_rzrq::MarginTradingDay;
 use crate::service::margin_trading_day_service::MarginTradingDayService;
 use crate::service::sse_margin::SseMargin;
+use crate::service::user_service::UserService;
+use rbatis::RBatis;
 
 /// Service CONTEXT
 pub static CONTEXT: LazyLock<ServiceContext> = LazyLock::new(|| ServiceContext::default());

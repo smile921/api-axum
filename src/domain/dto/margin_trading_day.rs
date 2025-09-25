@@ -1,12 +1,12 @@
 use crate::domain::dto::user::UserAddDTO;
+use crate::domain::pojo::sh_rzrq;
 use crate::domain::table::margin_trading_day::MarginTradingDay;
 use crate::domain::table::user::User;
 use crate::util::password_encoder::PasswordEncoder;
 use rbatis::object_id::ObjectId;
 use rbdc::DateTime;
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
-use api_axum::domain::pojo::sh_rzrq;
+use utoipa::{IntoParams, ToSchema};
 
 #[derive(Serialize, Deserialize, Clone, Debug, ToSchema)]
 pub struct MarginTradingDayAddDTO {
@@ -28,6 +28,12 @@ pub struct MarginTradingDayAddDTO {
     pub short_sell_qty: i64,
 }
 
+#[derive(Serialize, Deserialize, Clone, Debug, IntoParams)]
+pub struct MarginTradingDayDTO {
+    pub start: String,
+    pub end: String,
+}
+
 impl From<MarginTradingDayAddDTO> for MarginTradingDay {
     fn from(arg: MarginTradingDayAddDTO) -> Self {
         MarginTradingDay {
@@ -43,7 +49,6 @@ impl From<MarginTradingDayAddDTO> for MarginTradingDay {
     }
 }
 
-
 impl From<MarginTradingDayAddDTO> for sh_rzrq::MarginTradingDay {
     fn from(arg: MarginTradingDayAddDTO) -> Self {
         sh_rzrq::MarginTradingDay {
@@ -57,5 +62,4 @@ impl From<MarginTradingDayAddDTO> for sh_rzrq::MarginTradingDay {
             trade_date: arg.trade_date.to_string(),
         }
     }
-
 }

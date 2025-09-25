@@ -6,6 +6,7 @@ use serde::de::DeserializeOwned;
 use serde::Serialize;
 
 pub mod rbac_user_controller;
+pub mod sse_margin_trading_controller;
 
 impl<T: Serialize + DeserializeOwned> IntoResponse for RespVO<T> {
     fn into_response(self) -> Response {
