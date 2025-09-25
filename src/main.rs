@@ -5,10 +5,10 @@ mod context;
 mod controller;
 pub mod domain;
 pub mod error;
+pub mod proxy;
 mod routes;
 mod service;
 pub mod util;
-pub mod proxy;
 
 use anyhow::Result;
 use axum::Router;
@@ -55,8 +55,10 @@ async fn main() -> Result<()> {
     );
     let listener = TcpListener::bind(addr).await.unwrap();
     // 启动服务器
-    axum::serve(listener, app).with_graceful_shutdown(shutdown_signal())
-        .await.unwrap(); 
+    axum::serve(listener, app)
+        .with_graceful_shutdown(shutdown_signal())
+        .await
+        .unwrap();
     CONTEXT.close_db().await;
     Ok(())
 }

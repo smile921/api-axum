@@ -1,8 +1,8 @@
-use serde::{Deserialize, Serialize};
 use rbatis::{crud, impl_select_page};
 use rbdc::DateTime;
+use serde::{Deserialize, Serialize};
 /// 每日融资融券余额数据
-#[derive(Debug, Clone,Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 // #[rbatis::table_name("margin_trading_day")] // 指定表名
 pub struct MarginTradingDay {
     /// 融资余额（万元）
@@ -23,9 +23,7 @@ pub struct MarginTradingDay {
     pub short_sell_qty: i64,
 }
 
-
-
-crud!(MarginTradingDay {},"margin_trading_day"); // 自动生成 insert/update/delete/select_by_column...
+crud!(MarginTradingDay {}, "margin_trading_day"); // 自动生成 insert/update/delete/select_by_column...
 
 impl_select_page!(MarginTradingDay{select_page()=>
     "` order by trade_date desc`"});

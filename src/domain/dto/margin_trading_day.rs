@@ -1,11 +1,11 @@
-use rbatis::object_id::ObjectId;
-use rbdc::DateTime;
-use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 use crate::domain::dto::user::UserAddDTO;
 use crate::domain::table::margin_trading_day::MarginTradingDay;
 use crate::domain::table::user::User;
 use crate::util::password_encoder::PasswordEncoder;
+use rbatis::object_id::ObjectId;
+use rbdc::DateTime;
+use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
 #[derive(Serialize, Deserialize, Clone, Debug, ToSchema)]
 pub struct MarginTradingDayAddDTO {
@@ -27,7 +27,6 @@ pub struct MarginTradingDayAddDTO {
     pub short_sell_qty: i64,
 }
 
-
 impl From<MarginTradingDayAddDTO> for MarginTradingDay {
     fn from(arg: MarginTradingDayAddDTO) -> Self {
         MarginTradingDay {
@@ -35,7 +34,7 @@ impl From<MarginTradingDayAddDTO> for MarginTradingDay {
             margin_buy_balance: arg.margin_buy_balance,
             margin_repay_amount: arg.margin_repay_amount,
             short_sell_balance: arg.short_sell_balance,
-            short_sell_qty:arg.short_sell_qty,
+            short_sell_qty: arg.short_sell_qty,
             short_sell_volume: arg.short_sell_volume,
             total_balance: arg.total_balance,
             trade_date: arg.trade_date.to_string(),

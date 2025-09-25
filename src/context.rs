@@ -73,7 +73,7 @@ impl ServiceContext {
 
     pub async fn close_db(&self) {
         // ✅ 获取内部连接池并关闭
-        match  self.rb.get_pool() {
+        match self.rb.get_pool() {
             Ok(pool) => {
                 pool.get().await.unwrap().close().await;
                 println!("✅ SQLite 或者其它数据库连接池已优雅关闭");

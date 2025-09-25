@@ -1,14 +1,13 @@
-use std::time::{SystemTime, UNIX_EPOCH};
+use anyhow::Result;
 use axum::http::header::REFERER;
 use axum::http::{HeaderMap, HeaderValue};
-use anyhow::Result;
 use serde::Serialize;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 pub struct SseClient {
     host: String,
     port: u16,
     schema: String,
-
 }
 
 /// 入参
@@ -22,11 +21,13 @@ pub struct SseRzrqQuery<'a> {
     pub ts: u128,
 }
 
-
 impl<'a> SseRzrqQuery<'a> {
     /// 构造 URL + 查询参数
     fn to_url(&self, client: &SseClient) -> String {
-        let mut url = String::from(format!("{}://{}/commonSoaQuery.do?",client.schema,client.host));
+        let mut url = String::from(format!(
+            "{}://{}/commonSoaQuery.do?",
+            client.schema, client.host
+        ));
         let query = [
             ("jsonCallBack", "jsonpCallback"),
             ("isPagination", "true"),
@@ -50,12 +51,13 @@ impl<'a> SseRzrqQuery<'a> {
     }
 
     /// 发送请求，返回原始 JSON（已剥掉 jsonpCallback 外壳）
-    pub async fn fetch_rzrq(query: &SseRzrqQuery<'_>,sseClient: &SseClient) -> Result<String> {
+    pub async fn fetch_rzrq(query: &SseRzrqQuery<'_>, sseClient: &SseClient) -> Result<String> {
         let mut headers = HeaderMap::new();
 
         let referer = format!("{}://{}/", sseClient.schema, sseClient.host);
         headers.insert(
-            REFERER, HeaderValue::from_str(&referer)?,   // 运行时解析，返回
+            REFERER,
+            HeaderValue::from_str(&referer)?, // 运行时解析，返回
         );
 
         let client = reqwest::Client::builder()
@@ -83,8 +85,8 @@ impl SseClient {
     }
 
     pub async fn common_soa_query(&self, query: SseRzrqQuery<'_>) -> Result<String> {
-          let json = SseRzrqQuery::fetch_rzrq(&query,self).await?;
-          println!("{}",json);
+        let json = SseRzrqQuery::fetch_rzrq(&query, self).await?;
+        println!("{}", json);
         Ok(json)
     }
 }
@@ -103,20 +105,18 @@ async fn test_common_soa_query() {
         end_date: "20250924",
         page_no: 1,
         page_size: 5,
-        ts: ts
+        ts: ts,
     };
     let json = client.common_soa_query(query).await.unwrap();
-    println!("{}",json);
-
+    println!("{}", json);
 }
 #[test]
 fn test_get_sys_timestamp() {
     use std::time::{SystemTime, UNIX_EPOCH};
-
     let ts = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap()
-        .as_millis();   // u64，毫秒级
-    log::info!("current timestamp: {}",ts);
-    println!("current timestamp : {}",ts);
+        .as_millis(); // u64，毫秒级
+    log::info!("current timestamp: {}", ts);
+    println!("current timestamp : {}", ts);
 }

@@ -1,6 +1,6 @@
+pub mod margin_trading_day_service;
 mod swagger;
 pub mod user_service;
-pub mod margin_trading_day_service;
 
 pub use swagger::swagger_service;
 // pub use swagger::ApiDoc;

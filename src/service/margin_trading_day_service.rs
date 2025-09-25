@@ -1,12 +1,12 @@
 use crate::context::CONTEXT;
+use crate::domain::dto::margin_trading_day::MarginTradingDayAddDTO;
+use crate::domain::table::margin_trading_day::MarginTradingDay;
 use crate::error::{Error, Result};
 use crate::{error_info, pool};
 use rbatis::page::{Page, PageRequest};
 use rbatis::rbdc::DateTime;
 use rbs::value;
 use std::time::Duration;
-use crate::domain::dto::margin_trading_day::MarginTradingDayAddDTO;
-use crate::domain::table::margin_trading_day::MarginTradingDay;
 
 const CACHE_KEY_RETRY: &'static str = "login:login_retry";
 
@@ -25,35 +25,33 @@ impl MarginTradingDayService {
     //     Ok(page)
     // }
 
-    pub async fn find_by_trade_date(&self,trade_date: &str)-> Result<Option<MarginTradingDay>> {
+    pub async fn find_by_trade_date(&self, trade_date: &str) -> Result<Option<MarginTradingDay>> {
         // MarginTradingDay::select_by_map().await?;
-        Ok(MarginTradingDay::select_by_map(pool!(), value! {"trade_date": trade_date})
-            .await?
-            .into_iter()
-            .next())
+        Ok(
+            MarginTradingDay::select_by_map(pool!(), value! {"trade_date": trade_date})
+                .await?
+                .into_iter()
+                .next(),
+        )
     }
-     pub async fn add(&self, arg: &MarginTradingDayAddDTO) -> Result<u64> {
-        let margin_trading_day: MarginTradingDay =  arg.clone().into();
-        let msg: String = error_info!("trade_date_empty")
-            .unwrap()
-            .to_string();
+    pub async fn add(&self, arg: &MarginTradingDayAddDTO) -> Result<u64> {
+        let margin_trading_day: MarginTradingDay = arg.clone().into();
+        let msg: String = error_info!("trade_date_empty").unwrap().to_string();
         if arg.trade_date.is_empty() {
             return Err(Error::from(msg));
         }
-        let old_margin = self
-            .find_by_trade_date(arg.trade_date.as_str())
-            .await?;
+        let old_margin = self.find_by_trade_date(arg.trade_date.as_str()).await?;
         if old_margin.is_some() {
-            let msg = format!(
-                "{}融资融券数据已存在!",
-                arg.trade_date
-            );
+            let msg = format!("{}融资融券数据已存在!", arg.trade_date);
             return Err(Error::from(msg));
         }
-        log::info!("insert margin trading day {}", margin_trading_day.trade_date);
-        let row = MarginTradingDay::insert(pool!(), &margin_trading_day).await?.rows_affected;
+        log::info!(
+            "insert margin trading day {}",
+            margin_trading_day.trade_date
+        );
+        let row = MarginTradingDay::insert(pool!(), &margin_trading_day)
+            .await?
+            .rows_affected;
         Ok(row)
     }
-
-
 }

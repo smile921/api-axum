@@ -3,13 +3,13 @@ use axum::response::IntoResponse;
 use axum::Json;
 
 use crate::context::CONTEXT;
-use crate::domain::vo::user::UserVO;
 use crate::domain::dto::user::UserEditDTO;
 use crate::domain::dto::user::{UserAddDTO, UserPageDTO};
+use crate::domain::vo::user::UserVO;
 use crate::domain::vo::RespVO;
-use rbatis::page::{Page, PageRequest};
 use crate::error::Error;
 use crate::error_info;
+use rbatis::page::{Page, PageRequest};
 
 /// 新增user：返回 "插入记录行数"
 #[utoipa::path(
@@ -33,6 +33,6 @@ pub async fn add(arg: Json<UserAddDTO>) -> impl IntoResponse {
     )
 )]
 pub async fn page(Query(req): Query<UserPageDTO>) -> impl IntoResponse {
-    let vo: Result<Page<UserVO>,Error> = CONTEXT.user_service.page(&req).await;
+    let vo: Result<Page<UserVO>, Error> = CONTEXT.user_service.page(&req).await;
     RespVO::from_result(vo)
 }

@@ -48,7 +48,7 @@ impl From<UserEditDTO> for User {
     }
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug,IntoParams)]
+#[derive(Serialize, Deserialize, Clone, Debug, IntoParams)]
 pub struct UserPageDTO {
     pub page_no: Option<u64>,
     pub page_size: Option<u64>,

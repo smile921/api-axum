@@ -6,7 +6,7 @@
 use serde::{Deserialize, Serialize};
 
 /// 最外层 jsonp 包裹的对象
-#[derive(Debug,Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct JsonpResponse {
     #[serde(rename = "actionErrors")]
     pub action_errors: Vec<String>,
@@ -40,7 +40,7 @@ pub struct JsonpResponse {
 }
 
 /// 分页信息
-#[derive(Debug, Clone,Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PageHelp {
     #[serde(rename = "beginPage")]
     pub begin_page: i32,
@@ -70,7 +70,7 @@ pub struct PageHelp {
 }
 
 /// 每日融资融券余额数据
-#[derive(Debug, Clone,Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MarginTradingDay {
     /// 融资余额（万元）
     #[serde(rename = "rzye")]
@@ -100,22 +100,21 @@ pub struct MarginTradingDay {
 
 #[test]
 fn pare_jsonp_test() -> Result<(), Box<dyn std::error::Error>> {
-        // 1. 模拟拿到的 jsonp 响应字符串
-        let jsonp = include_str!("../../resource/2025-09-24T33708.json"); // 也可以直接放字面量
+    // 1. 模拟拿到的 jsonp 响应字符串
+    let jsonp = include_str!("../../resource/2025-09-24T33708.json"); // 也可以直接放字面量
 
-        // 2. 去掉 jsonp 包裹，取出纯 json
-        let json_start = jsonp.find('{').ok_or("找不到 JSON 起始位置")?;
-        let json_end   = jsonp.rfind('}').ok_or("找不到 JSON 结束位置")? + 1;
-        let json_str   = &jsonp[json_start..json_end];
+    // 2. 去掉 jsonp 包裹，取出纯 json
+    let json_start = jsonp.find('{').ok_or("找不到 JSON 起始位置")?;
+    let json_end = jsonp.rfind('}').ok_or("找不到 JSON 结束位置")? + 1;
+    let json_str = &jsonp[json_start..json_end];
 
-        // 3. 反序列化
-        let resp: JsonpResponse = serde_json::from_str(json_str)?;
+    // 3. 反序列化
+    let resp: JsonpResponse = serde_json::from_str(json_str)?;
 
-        // 4. 验一下数据
-        println!("callback名称: {}", resp.json_callback);
-        println!("共 {} 条记录", resp.result.len());
-        println!("最新一天数据: {:#?}", resp.result.first().unwrap());
+    // 4. 验一下数据
+    println!("callback名称: {}", resp.json_callback);
+    println!("共 {} 条记录", resp.result.len());
+    println!("最新一天数据: {:#?}", resp.result.first().unwrap());
 
-        Ok(())
-
+    Ok(())
 }
