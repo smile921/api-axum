@@ -3,9 +3,11 @@ use axum::http::header::REFERER;
 use axum::http::{HeaderMap, HeaderValue};
 use serde::Serialize;
 use std::time::{SystemTime, UNIX_EPOCH};
+use reqwest::header;
 
 pub struct SseClient {
     host: String,
+    main_host: String,
     port: u16,
     schema: String,
 }
@@ -74,11 +76,40 @@ impl<'a> SseRzrqQuery<'a> {
             .unwrap_or(&resp);
         Ok(json.to_string())
     }
+
+    pub async fn download_rzrq_xls(date: &str, sseClient: &SseClient) -> Result<Vec<u8>> {
+        let BASE_URL = format!("{}://{}/market/dealingdata/overview/margin/a/rzrqjygk",
+                               sseClient.schema, sseClient.main_host);
+        let url = format!("{BASE_URL}{date}.xls");
+        let client = reqwest::Client::builder()
+            .redirect(reqwest::redirect::Policy::limited(10))
+            .build()?;
+
+        let mut headers = header::HeaderMap::new();
+        let referer = format!("{}://{}/", sseClient.schema, sseClient.host);
+        headers.insert(
+            REFERER,
+            HeaderValue::from_str(&referer)?, // 运行时解析，返回
+        );
+        headers.insert(header::USER_AGENT, HeaderValue::from_static("Mozilla/5.0"));
+
+        let bytes = client
+            .get(&url)
+            .headers(headers)
+            .send()
+            .await?
+            .error_for_status()?
+            .bytes()
+            .await?
+            .to_vec();
+        Ok(bytes)
+    }
 }
 impl SseClient {
     pub fn new() -> Self {
         SseClient {
             host: "query.sse.com.cn".to_string(),
+            main_host: "www.sse.com.cn".to_string(),
             port: 443,
             schema: "https".to_string(),
         }
@@ -88,6 +119,11 @@ impl SseClient {
         let json = SseRzrqQuery::fetch_rzrq(&query, self).await?;
         println!("{}", json);
         Ok(json)
+    }
+    ///  每天融资融券明细
+    pub async fn download_rzrqjygk(&self,date: &str) -> Result<Vec<u8>> {
+        let bytes = crate::proxy::sse_client::SseRzrqQuery::download_rzrq_xls(date, self).await;
+        bytes
     }
 }
 
@@ -119,4 +155,14 @@ fn test_get_sys_timestamp() {
         .as_millis(); // u64，毫秒级
     log::info!("current timestamp: {}", ts);
     println!("current timestamp : {}", ts);
+}
+
+
+
+#[tokio::test]
+async fn test_download_rzrqjygk() {
+    let client = SseClient::new();
+    let date = "20250924";
+    let bytes = client.download_rzrqjygk(date).await.unwrap();
+    println!("bytes: {:?}", bytes.len());
 }

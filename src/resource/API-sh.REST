@@ -45,6 +45,8 @@ Referer: https://www.sse.com.cn/
 
 ### 每天融资融券明细
 GET https://www.sse.com.cn/market/dealingdata/overview/margin/a/rzrqjygk20250923.xls
+ https://www.sse.com.cn/market/dealingdata/overview/margin/a/rzrqjygk20250924.xls
+(https://www.sse.com.cn/market/dealingdata/overview/margin/a/rzrqjygk202509024.xls)
 
 ###
 GET https://query.sse.com.cn/commonSoaQuery.do?jsonCallBack=jsonpCallback&isPagination=true&pageHelp.pageSize=5&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&stockCode=&beginDate=20250801&endDate=20250924&sqlId=RZRQ_HZ_INFO&_=1758767052302
