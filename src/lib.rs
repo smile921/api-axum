@@ -1,4 +1,5 @@
 #![allow(unused_variables)]
+#![allow(unused_imports)]
 pub mod config;
 pub mod context;
 pub mod controller;
@@ -7,3 +8,4 @@ pub mod error;
 pub mod routes;
 pub mod service;
 pub mod util;
+pub mod proxy;

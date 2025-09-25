@@ -1,4 +1,5 @@
 #![allow(unused_variables)]
+#![allow(unused_imports)]
 mod config;
 mod context;
 mod controller;
@@ -7,6 +8,7 @@ pub mod error;
 mod routes;
 mod service;
 pub mod util;
+pub mod proxy;
 
 use anyhow::Result;
 use axum::Router;

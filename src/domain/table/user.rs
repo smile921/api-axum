@@ -9,6 +9,7 @@ pub struct User {
     pub password: Option<String>,
     pub create_date: Option<DateTime>,
 }
+
 crud!(User {}); // 自动生成 insert/update/delete/select_by_column...
 
 impl_select_page!(User{select_page(name:&str,account:&str)=>
