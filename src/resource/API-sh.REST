@@ -26,7 +26,7 @@ sec-ch-ua-platform: "macOS"
 
 ###
 ##您提供的数字 1758691363847 看起来像是一个时间戳（Unix 时间戳，毫秒级）。
-#。
+#。          1758766794160
 ##‌解析时间戳‌
 ##该时间戳对应的日期和时间是：
 ##
@@ -45,3 +45,7 @@ Referer: https://www.sse.com.cn/
 
 ### 每天融资融券明细
 GET https://www.sse.com.cn/market/dealingdata/overview/margin/a/rzrqjygk20250923.xls
+
+###
+GET https://query.sse.com.cn/commonSoaQuery.do?jsonCallBack=jsonpCallback&isPagination=true&pageHelp.pageSize=5&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&stockCode=&beginDate=20250801&endDate=20250924&sqlId=RZRQ_HZ_INFO&_=1758767052302
+GET https://query.sse.com.cn/commonSoaQuery.do?jsonCallBack=jsonpCallback&isPagination=true&pageHelp.pageSize=5&pageHelp.pageNo=1&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&stockCode=&beginDate=20250801&endDate=20250924&sqlId=RZRQ_HZ_INFO
