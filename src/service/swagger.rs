@@ -7,6 +7,7 @@ use utoipa_swagger_ui::SwaggerUi;
     crate::routes::timestamp,
     crate::controller::rbac_user_controller::page,
     crate::controller::rbac_user_controller::add,
+    crate::controller::sse_margin_trading_controller::sync,
 ))]
 pub struct ApiDoc;
 

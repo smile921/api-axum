@@ -29,7 +29,7 @@ pub struct MarginTradingDayAddDTO {
 
 #[derive(Serialize, Deserialize, Clone, Debug, IntoParams)]
 pub struct MarginTradingDayDTO {
-    /// escription = "开始日期",
+    /// description = "开始日期",
     pub start: String,
     /// description = "结束日期",
     pub end: String,

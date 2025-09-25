@@ -16,8 +16,7 @@ use axum::Json;
 )]
 pub async fn sync(Query(arg): Query<MarginTradingDayDTO>) -> impl IntoResponse {
     // let service = CONTEXT.sse_margin_service;
-    let vo = SseMargin::fetch_rzrq(arg.start.as_str(), arg.end.as_str()).await;
-
+    let _ = SseMargin::fetch_rzrq(arg.start.as_str(), arg.end.as_str()).await;
     RespVO::<String> {
         code: Some("200".into()),
         msg: Some("".into()),
