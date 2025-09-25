@@ -18,4 +18,8 @@ pub fn create_routes() -> Router {
     Router::new()
         .route("/admin/user", get(rbac_user_controller::page))
         .route("/admin/user", post(rbac_user_controller::add))
+        .route(
+            "/admin/sse/margin/trading/sync",
+            get(sse_margin_trading_controller::sync),
+        )
 }

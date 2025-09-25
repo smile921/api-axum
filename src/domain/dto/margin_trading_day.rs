@@ -1,7 +1,6 @@
 use crate::domain::dto::user::UserAddDTO;
 use crate::domain::pojo::sh_rzrq;
 use crate::domain::table::margin_trading_day::MarginTradingDay;
-use crate::domain::table::user::User;
 use crate::util::password_encoder::PasswordEncoder;
 use rbatis::object_id::ObjectId;
 use rbdc::DateTime;
@@ -30,7 +29,9 @@ pub struct MarginTradingDayAddDTO {
 
 #[derive(Serialize, Deserialize, Clone, Debug, IntoParams)]
 pub struct MarginTradingDayDTO {
+    /// escription = "开始日期",
     pub start: String,
+    /// description = "结束日期",
     pub end: String,
 }
 
