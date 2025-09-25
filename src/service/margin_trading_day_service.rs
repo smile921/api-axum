@@ -43,7 +43,7 @@ impl MarginTradingDayService {
         let old_margin = self.find_by_trade_date(arg.trade_date.as_str()).await?;
         if old_margin.is_some() {
             let msg = format!("{}融资融券数据已存在!", arg.trade_date);
-            return Err(Error::from(msg));
+            return Ok(0);
         }
         log::info!(
             "insert margin trading day {}",
@@ -53,5 +53,10 @@ impl MarginTradingDayService {
             .await?
             .rows_affected;
         Ok(row)
+    }
+
+
+    pub async fn addVec(&self, arg: Vec<&MarginTradingDayAddDTO>) -> Result<Vec<u64>> {
+        arg.into_iter().map(|arg| self.add(arg)).collect()
     }
 }

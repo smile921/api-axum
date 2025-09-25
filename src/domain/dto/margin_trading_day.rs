@@ -6,6 +6,7 @@ use rbatis::object_id::ObjectId;
 use rbdc::DateTime;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
+use api_axum::domain::pojo::sh_rzrq;
 
 #[derive(Serialize, Deserialize, Clone, Debug, ToSchema)]
 pub struct MarginTradingDayAddDTO {
@@ -40,4 +41,21 @@ impl From<MarginTradingDayAddDTO> for MarginTradingDay {
             trade_date: arg.trade_date.to_string(),
         }
     }
+}
+
+
+impl From<MarginTradingDayAddDTO> for sh_rzrq::MarginTradingDay {
+    fn from(arg: MarginTradingDayAddDTO) -> Self {
+        sh_rzrq::MarginTradingDay {
+            margin_buy_amount: arg.margin_buy_amount,
+            margin_buy_balance: arg.margin_buy_balance,
+            margin_repay_amount: arg.margin_repay_amount,
+            short_sell_balance: arg.short_sell_balance,
+            short_sell_qty: arg.short_sell_qty,
+            short_sell_volume: arg.short_sell_volume,
+            total_balance: arg.total_balance,
+            trade_date: arg.trade_date.to_string(),
+        }
+    }
+
 }
